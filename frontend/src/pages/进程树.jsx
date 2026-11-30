@@ -17,7 +17,10 @@ export default function 进程树() {
   return (
     <div>
       <h1 className="题">进程树</h1>
-      <p className="述">哨兵进程号固定为 1。子进程挂在父下；父退出后子自动过继到哨兵。</p>
+      <p className="述">
+        哨兵进程号固定为 1。父退出后运行中的子进程自动过继到哨兵，改父与过继证据同笔落成。
+        父号列与核证父号同一次读取、同跳变：灯亮则核证父号为哨兵，灯灭而父号显示哨兵即为缺证。
+      </p>
       {err && <pre className="码">{err}</pre>}
       <div className="行">
         <button className="主钮" onClick={加}>
@@ -32,6 +35,12 @@ export default function 进程树() {
           { key: "进程号", title: "进程号" },
           { key: "名", title: "名" },
           { key: "父进程号", title: "父进程号", render: (r) => r.父进程号 || "—" },
+          { key: "核证父号", title: "核证父号", render: (r) => r.核证父号 || "—" },
+          {
+            key: "哨兵灯",
+            title: "哨兵灯",
+            className: (r) => (r.哨兵灯 === "亮" ? "跑" : "僵"),
+          },
           {
             key: "态",
             title: "态",

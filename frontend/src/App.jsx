@@ -6,6 +6,7 @@ import 信号廊 from "./pages/信号廊.jsx";
 import 退出账 from "./pages/退出账.jsx";
 import 收尸闸 from "./pages/收尸闸.jsx";
 import 收尸验 from "./pages/收尸验.jsx";
+import 过继页 from "./pages/过继页.jsx";
 
 const 链 = [
   ["/", "入口"],
@@ -14,6 +15,7 @@ const 链 = [
   ["/退出账", "退出账"],
   ["/收尸闸", "收尸闸"],
   ["/收尸验", "收尸验"],
+  ["/过继页", "过继页"],
 ];
 
 export default function App() {
@@ -27,6 +29,7 @@ export default function App() {
           <Route path="/退出账" element={<退出账 />} />
           <Route path="/收尸闸" element={<收尸闸 />} />
           <Route path="/收尸验" element={<收尸验 />} />
+          <Route path="/过继页" element={<过继页 />} />
         </Routes>
       </main>
       <footer className="底坞">
@@ -35,7 +38,7 @@ export default function App() {
             <div className="坞英">Reapbay · Process</div>
             <h1 className="坞名">收<span>尸</span>湾</h1>
           </div>
-          <p className="坞骨">进程入树后投递信号、退出落账进收割队列；僵尸须被收割，孤儿过继到哨兵，收尸验核对队列与进程态同票。</p>
+          <p className="坞骨">进程入树后投递信号、退出落账进收割队列；僵尸须被收割，孤儿过继到哨兵并与证据同笔落成，读父缺证整拒、父号禁漂回旧父。</p>
         </div>
         <nav className="坞导">
           {链.map(([to, l]) => (
